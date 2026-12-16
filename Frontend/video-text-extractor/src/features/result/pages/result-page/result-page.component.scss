@@ -1,0 +1,9 @@
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+video { width: 100%; background: #000; border-radius: 8px; position: sticky; top: 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; input { flex: 1; min-width: 140px; } }
+.segments { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow: auto; }
+.segments li { display: flex; gap: 12px; padding: 8px; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
+.segments li:hover { background: #f1f5f9; }
+.time { font-variant-numeric: tabular-nums; color: #2563eb; min-width: 52px; }
+pre { margin: 0; white-space: pre-wrap; font-family: inherit; }

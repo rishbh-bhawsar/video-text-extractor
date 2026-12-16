@@ -1,0 +1,56 @@
+<h2>Upload a video</h2>
+
+<div
+  class="dropzone"
+  *ngIf="!file"
+  [class.dragging]="dragging"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+>
+  <p>Drag &amp; drop a video here</p>
+  <p class="muted">or</p>
+  <label class="btn">
+    Choose file
+    <input type="file" accept="video/*" hidden (change)="onFileInput($event)" />
+  </label>
+  <p class="muted">MP4 or WebM work best. Max {{ maxSizeMb }} MB.</p>
+</div>
+
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<div class="card" *ngIf="file">
+  <div class="file-row">
+    <strong>{{ file.name }}</strong>
+    <button class="btn btn-ghost" type="button" (click)="clear()">Remove</button>
+  </div>
+
+  <video
+    [src]="previewUrl"
+    controls
+    preload="metadata"
+    (loadedmetadata)="onMetadata($event)"
+    (error)="onVideoError()"
+  ></video>
+
+  <form [formGroup]="form" (ngSubmit)="start()" class="settings">
+    <label>
+      Capture a frame every (seconds)
+      <input type="number" formControlName="intervalSec" min="1" max="60" />
+    </label>
+    <p class="error" *ngIf="form.controls.intervalSec.invalid">Enter a value between 1 and 60.</p>
+
+    <label>
+      Language
+      <select formControlName="language">
+        <option *ngFor="let l of languages" [value]="l.value">{{ l.label }}</option>
+      </select>
+    </label>
+
+    <p class="muted" *ngIf="estimatedFrames">
+      About {{ estimatedFrames }} frames will be scanned. Lower intervals are more accurate but slower.
+    </p>
+
+    <button class="btn" type="submit" [disabled]="form.invalid || !durationSec">Extract text</button>
+  </form>
+</div>

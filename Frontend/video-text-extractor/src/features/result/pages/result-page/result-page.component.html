@@ -1,0 +1,34 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <h2>Extracted text</h2>
+  <p class="muted">{{ vm.job.fileName }} · {{ vm.job.segments.length }} text blocks</p>
+
+  <div class="layout">
+    <video #player [src]="videoUrl" controls preload="metadata"></video>
+
+    <div>
+      <div class="toolbar">
+        <input type="search" [formControl]="search" placeholder="Search in text..." />
+        <button class="btn" type="button" (click)="download(vm.job, 'txt')">.txt</button>
+        <button class="btn btn-ghost" type="button" (click)="download(vm.job, 'srt')">.srt</button>
+        <button class="btn btn-ghost" type="button" (click)="download(vm.job, 'json')">.json</button>
+        <button class="btn btn-ghost" type="button" (click)="copy(vm.job)">
+          {{ copied ? 'Copied!' : 'Copy' }}
+        </button>
+      </div>
+
+      <p class="muted" *ngIf="vm.job.segments.length === 0">
+        No text was found. Try a smaller interval or a higher-resolution video.
+      </p>
+      <p class="muted" *ngIf="vm.job.segments.length > 0 && vm.visible.length === 0">No matches.</p>
+
+      <ul class="segments">
+        <li *ngFor="let s of vm.visible" (click)="seek(s)">
+          <span class="time">{{ s.timestampMs | timestamp }}</span>
+          <pre>{{ s.text }}</pre>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <a class="btn btn-ghost" routerLink="/upload">Process another video</a>
+</ng-container>

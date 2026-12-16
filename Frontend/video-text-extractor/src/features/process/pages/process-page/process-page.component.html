@@ -1,0 +1,24 @@
+<ng-container *ngIf="job$ | async as job">
+  <h2>Extracting text</h2>
+  <p class="muted">{{ job.fileName }}</p>
+
+  <div class="card" *ngIf="job.status === 'extracting' || job.status === 'idle'">
+    <app-progress-bar
+      [current]="job.progress.current"
+      [total]="job.progress.total"
+      label="Scanning frames"
+    ></app-progress-bar>
+    <p class="muted">{{ job.segments.length }} text blocks found so far. Keep this tab open.</p>
+    <button class="btn btn-ghost" type="button" (click)="cancel()">Cancel</button>
+  </div>
+
+  <div class="card" *ngIf="job.status === 'failed'">
+    <p class="error">{{ job.error }}</p>
+    <a class="btn" routerLink="/upload">Try another video</a>
+  </div>
+
+  <div class="card" *ngIf="job.status === 'cancelled'">
+    <p>Extraction cancelled.</p>
+    <a class="btn" routerLink="/upload">Start over</a>
+  </div>
+</ng-container>
