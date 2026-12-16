@@ -28,36 +28,36 @@ A client-side Angular web application that extracts on-screen text from video fi
 
 ## Project Structure
 
-```text
+```
 src/
 ├── app/
-│   ├── app-routing.module.ts      # Root routes (/upload, /process, /result) with bindToComponentInputs
-│   ├── app.module.ts              # Root NgModule importing CoreModule & SharedModule
+│   ├── app-routing.module.ts      
+│   ├── app.module.ts            
 │   └── app.ts / app.html / app.scss
 ├── core/
 │   ├── guards/
-│   │   └── job-exists.guard.ts    # Redirects to /upload if jobId is missing from JobStateService
+│   │   └── job-exists.guard.ts    
 │   ├── models/
-│   │   └── job.model.ts           # ExtractionJob, ExtractionSettings, TextSegment, JobStatus
+│   │   └── job.model.ts          
 │   ├── services/
-│   │   ├── dedup.service.ts       # Normalizes OCR output & merges adjacent duplicate text segments
-│   │   ├── export.service.ts      # Formats and downloads .txt, .srt, and .json exports
-│   │   ├── extraction.service.ts  # Pipeline orchestrator: video -> frames -> OCR -> dedup -> state
-│   │   ├── frame-extractor.service.ts # Captures video frames at intervals using HTML5 Canvas
-│   │   ├── job-state.service.ts   # In-memory reactive store for extraction jobs
-│   │   ├── ocr.service.ts         # Abstract OCR service token/contract
-│   │   └── tesseract-ocr.service.ts # Tesseract.js worker implementation of OcrService
-│   └── core.module.ts             # Singleton core module providing OcrService -> TesseractOcrService
+│   │   ├── dedup.service.ts       
+│   │   ├── export.service.ts      
+│   │   ├── extraction.service.ts 
+│   │   ├── frame-extractor.service.ts
+│   │   ├── job-state.service.ts   
+│   │   ├── ocr.service.ts         
+│   │   └── tesseract-ocr.service.ts 
+│   └── core.module.ts             
 ├── shared/
 │   ├── components/
-│   │   └── progress-bar/          # Reusable progress bar component
+│   │   └── progress-bar/        
 │   ├── pipes/
-│   │   └── timestamp.pipe.ts      # Formats milliseconds as MM:SS or H:MM:SS
+│   │   └── timestamp.pipe.ts      
 │   └── shared.module.ts
 └── features/
-    ├── upload/                    # UploadModule, UploadRoutingModule, UploadPageComponent
-    ├── process/                   # ProcessModule, ProcessRoutingModule, ProcessPageComponent
-    └── result/                    # ResultModule, ResultRoutingModule, ResultPageComponent
+    ├── upload/                    
+    ├── process/                  
+    └── result/                    
 ```
 
 Path aliases configured in `tsconfig.json`:
